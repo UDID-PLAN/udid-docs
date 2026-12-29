@@ -38,7 +38,7 @@ const sorted = docs.map((d, i) => ({ ...d, _i: i, versions: [...d.versions].sort
 
 const rows = sorted.map((d) => {
   const q = esc([d.title, d.project, ...d.versions.map((v) => v.version)].join(' ')).toLowerCase();
-  const vlist = d.versions.map((v) => `<li class="ver-row"><span class="tag tone-ink">${esc(v.version)}</span><span class="ver-date">${esc(v.sharedAt || '-')}</span><a class="btn" href="${esc(v.file)}" target="_blank" rel="noopener noreferrer">열기</a><button class="btn" type="button" data-copy="${esc(v.file)}">복사</button></li>`).join('');
+  const vlist = d.versions.map((v) => `<li class="ver-row"><span class="tag tone-ink">${esc(v.version)}</span><span class="ver-date">${esc(v.sharedAt || '-')}</span><a class="btn" href="${esc(v.file)}" target="_blank" rel="noopener noreferrer">열기</a><a class="btn" href="${esc(v.file)}" download="${esc(`${d.title}_${v.version}.html`)}">다운로드</a><button class="btn" type="button" data-copy="${esc(v.file)}">복사</button></li>`).join('');
   return `<tr data-project="${esc(d.project || '')}" data-q="${q}">
   <td><div class="cell-first">${projectTag(d.project)}</div></td>
   <td><div class="cell-first"><strong>${esc(d.title)}</strong></div></td>
