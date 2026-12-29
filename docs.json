@@ -12,6 +12,19 @@
         }
       ],
       "no": 1
+    },
+    {
+      "no": 2,
+      "slug": "fantalk-menu-restructure",
+      "title": "팬톡 메뉴구조 개편",
+      "project": "팬톡",
+      "versions": [
+        {
+          "version": "v1.1",
+          "sharedAt": "2026.12.29",
+          "file": "docs/fantalk-menu-restructure/fantalk-menu-restructure_v1.1.html"
+        }
+      ]
     }
   ]
 }

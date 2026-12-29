@@ -12,7 +12,7 @@
       - 화면정의서의 강조색은 blue(link) 계열 하나다: 번호 핀, 현재 위치(1차·2차 탭), 펼친 하단 칸, 흐름의 현재 단계. 넓은 면은 link-tint까지만 쓴다.
       - 텍스트는 ink 또는 body만 쓴다. (옅은 회색 mute는 흰 배경 대비가 3.2:1이라 AA 4.5:1 미달 → 텍스트에 쓰지 않는다)
       - faint는 비활성(disabled) 표시에만 쓴다.
-      - 태그: soft 배경 + 진한 글자색. red는 태그에서 soft 톤 없이 흰 배경 + error 테두리·글자(--error-soft는 디스크립션 공통 확인 행 배경 전용).
+      - 태그: soft 배경 + 진한 글자색. red는 태그에서 soft 톤 없이 흰 배경 + error 테두리·글자(--error-soft는 디스크립션 공통 확인 행·확인요청사항 제목 배경 전용).
       - 진행상태: 대기 = 회색 테두리 / 진행 = blue / 보류 = amber / 완료 = ink 채움
       - 상태 의미: blue = 정상·진행 / amber = 주의 / red = 오류·확인 필요 / violet·cyan = 구분용 분류
       - 그라데이션, pink·magenta 계열은 쓰지 않는다. (홍보 페이지용)
@@ -331,7 +331,7 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
 .tab-label { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
 .spec-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 /* 번호 마커 스위치: LNB 맨 아래. LNB가 상단 탭으로 바뀌면 숨긴다 */
-.marks-btn { display: none; }
+.marks-btn, .tab-line { display: none; }
 .marks-sw { display: inline-flex; width: calc(var(--sp-4) * 2); height: var(--sp-4); box-sizing: border-box; border: var(--bw-focus) solid var(--faint); border-radius: var(--radius-full); background: var(--faint); }
 .marks-sw::before { content: ""; width: calc(var(--sp-4) - var(--bw-focus) * 2); height: calc(var(--sp-4) - var(--bw-focus) * 2); border-radius: var(--radius-full); background: var(--surface); }
 .marks-btn[aria-checked="true"] .marks-sw { justify-content: flex-end; border-color: var(--link); background: var(--link); }
@@ -343,6 +343,7 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
   body.spec > nav.tabs > .tab { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 0; row-gap: var(--sp-1); min-width: 0; padding: var(--sp-2) var(--sp-3); border: 0; border-left: var(--bw-focus) solid transparent; border-top-right-radius: var(--radius-sm); border-bottom-right-radius: var(--radius-sm); text-align: left; white-space: normal; }
   body.spec > nav.tabs > .tab.active { border-left-color: var(--link); background: var(--link-tint); }
   .marks-btn { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-top: auto; padding: var(--sp-3); border: 0; border-top: var(--bw) solid var(--hairline); background: transparent; color: var(--body); font-family: inherit; font-size: var(--fs-xs); line-height: var(--lh-xs); font-weight: var(--fw-medium); cursor: pointer; }
+  .tab-line { display: block; flex: none; width: 100%; margin: var(--sp-2) 0; border: 0; border-top: var(--bw) solid var(--hairline); }
   .marks-btn:hover { color: var(--ink); }
   body.spec > nav.tabs > .tab > .ico { grid-column: 1; height: var(--lh-sm); margin-right: var(--sp-2); }
   body.spec > nav.tabs > .tab > .tab-label, body.spec > nav.tabs > .tab > .tag { grid-column: 2; justify-self: start; margin-left: 0; }
@@ -447,6 +448,10 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
 /* 화면 설명 — 번호 · 제목 · 설명 */
 .side { min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: var(--bw) solid var(--hairline); border-radius: var(--radius-md); background: var(--surface); }
 .side-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-bottom: var(--bw) solid var(--hairline); background: var(--surface); color: var(--ink); font-size: var(--fs-md); line-height: var(--lh-md); font-weight: var(--fw-bold); }
+/* 확인요청사항 — state.request가 true인 상태에서만 제목 칸을 연한 빨강으로 바꾼다 */
+.side-head .t-req, .side:has(.annos.req.on) .side-head .t-desc { display: none; }
+.side:has(.annos.req.on) .side-head { background: var(--error-soft); color: var(--error); }
+.side:has(.annos.req.on) .side-head .t-req { display: inline; }
 .side-scroll { flex: 1; min-height: 0; overflow: auto; }
 .side-note { padding: var(--sp-3) var(--sp-4); border-bottom: var(--bw) solid var(--hairline); background: var(--canvas); color: var(--body); }
 .annos { display: none; list-style: none; margin: 0; padding: 0; }
