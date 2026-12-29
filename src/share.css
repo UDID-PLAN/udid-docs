@@ -18,3 +18,5 @@
 .cell-first { display: flex; align-items: center; min-height: var(--h-control); }
 .toast { position: fixed; left: 50%; bottom: var(--sp-6); z-index: 20; transform: translateX(-50%); padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-md); background: var(--ink); color: var(--on-primary); font-size: var(--fs-sm); line-height: var(--lh-sm); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
 .toast.show { opacity: 1; }
+button.btn { appearance: none; cursor: pointer; }
+button.btn:hover { border-color: var(--ink); }
