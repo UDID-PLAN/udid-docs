@@ -1,0 +1,9 @@
+{
+  "name": "udid-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "add": "node tools/add.mjs"
+  }
+}

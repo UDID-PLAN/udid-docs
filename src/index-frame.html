@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+{{ICONS}}
+<title>{{TITLE}}</title>
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">UDID</span>
+  <span class="topbar-meta">updated {{UPDATED}}</span>
+</header>
+<div class="shell full">
+  <main class="content">
+    <div class="eyebrow">UDID · Shared Docs</div>
+    <h1>{{TITLE}}</h1>
+    <p class="meta">{{DESC}}</p>
+
+{{FILTERS}}
+{{TABLE}}
+  </main>
+</div>
+<script>
+(function () {
+  var rows = [].slice.call(document.querySelectorAll('tbody tr[data-project]'));
+  var state = { project: '', q: '' };
+  var count = document.querySelector('.result-count');
+  var empty = document.querySelector('.empty-row');
+  function apply() {
+    var shown = 0;
+    rows.forEach(function (tr) {
+      var ok = (!state.project || tr.dataset.project === state.project) && (!state.q || tr.dataset.q.indexOf(state.q) > -1);
+      tr.hidden = !ok; if (ok) shown++;
+    });
+    count.textContent = '총 ' + shown + '건' + (shown !== rows.length ? ' (전체 ' + rows.length + '건)' : '');
+    if (empty) empty.hidden = shown !== 0;
+  }
+  [].slice.call(document.querySelectorAll('.fchip')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      [].slice.call(document.querySelectorAll('.fchip')).forEach(function (x) {
+        x.classList.toggle('active', x === btn); x.setAttribute('aria-pressed', x === btn ? 'true' : 'false');
+      });
+      state.project = btn.dataset.value; apply();
+    });
+  });
+  var s = document.querySelector('.search');
+  if (s) s.addEventListener('input', function (e) { state.q = e.target.value.trim().toLowerCase(); apply(); });
+  apply();
+
+  // 링크 복사 — 문서 직접 주소를 클립보드에 넣는다
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-copy]');
+    if (!b) return;
+    var url = new URL(b.dataset.copy, location.href).href;
+    function done() { var t = b.textContent; b.textContent = '복사됨'; b.classList.add('copied'); setTimeout(function () { b.textContent = t; b.classList.remove('copied'); }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt('링크를 복사하세요', url); });
+    else window.prompt('링크를 복사하세요', url);
+  });
+})();
+</script>
+</body>
+</html>
