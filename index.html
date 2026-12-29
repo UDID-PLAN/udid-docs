@@ -281,6 +281,14 @@ details > summary { cursor: pointer; margin-top: var(--sp-2); color: var(--body)
 .reflist.split li { margin: 0; }
 .reflist.split li + li { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: var(--bw) solid var(--hairline); }
 .reflist li .cell-content { margin-top: var(--sp-1); }
+.refgroup { margin: 0 0 var(--sp-1); }
+.refgroup > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--sp-1); }
+.refgroup > summary::-webkit-details-marker { display: none; }
+.refgroup > summary::before { content: "▶"; flex: none; font-size: var(--fs-xs); color: var(--faint); }
+.refgroup[open] > summary::before { content: "▼"; }
+.refgroup .count { color: var(--faint); font-size: var(--fs-xs); }
+.refgroup > .reflist { margin: var(--sp-1) 0 0 var(--sp-4); }
+.reflist + .refgroup { margin-top: var(--sp-2); }
 
 /* 필터 */
 .filters { display: flex; flex-direction: column; gap: var(--sp-3); margin-bottom: var(--sp-4); }
@@ -333,6 +341,11 @@ body.spec > nav.tabs > .tab.active { color: var(--link-deep); border-bottom-colo
 body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
 .tab-label { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
 .spec-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+/* 번호 마커 스위치: LNB 맨 아래. LNB가 상단 탭으로 바뀌면 숨긴다 */
+.marks-btn { display: none; }
+.marks-sw { display: inline-flex; width: calc(var(--sp-4) * 2); height: var(--sp-4); box-sizing: border-box; border: var(--bw-focus) solid var(--faint); border-radius: var(--radius-full); background: var(--faint); }
+.marks-sw::before { content: ""; width: calc(var(--sp-4) - var(--bw-focus) * 2); height: calc(var(--sp-4) - var(--bw-focus) * 2); border-radius: var(--radius-full); background: var(--surface); }
+.marks-btn[aria-checked="true"] .marks-sw { justify-content: flex-end; border-color: var(--link); background: var(--link); }
 @media (min-width: 1024px) {
   body.spec { display: grid; grid-template-columns: var(--w-rail) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   body.spec .topbar { grid-column: 1 / -1; }
@@ -340,6 +353,8 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
   /* 레일 항목: [아이콘] | 글자 — 긴 이름·태그는 글자 칸 안에서 줄바꿈(아이콘 아래로 내려가지 않음) */
   body.spec > nav.tabs > .tab { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 0; row-gap: var(--sp-1); min-width: 0; padding: var(--sp-2) var(--sp-3); border: 0; border-left: var(--bw-focus) solid transparent; border-top-right-radius: var(--radius-sm); border-bottom-right-radius: var(--radius-sm); text-align: left; white-space: normal; }
   body.spec > nav.tabs > .tab.active { border-left-color: var(--link); background: var(--link-tint); }
+  .marks-btn { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-top: auto; padding: var(--sp-3); border: 0; border-top: var(--bw) solid var(--hairline); background: transparent; color: var(--body); font-family: inherit; font-size: var(--fs-xs); line-height: var(--lh-xs); font-weight: var(--fw-medium); cursor: pointer; }
+  .marks-btn:hover { color: var(--ink); }
   body.spec > nav.tabs > .tab > .ico { grid-column: 1; height: var(--lh-sm); margin-right: var(--sp-2); }
   body.spec > nav.tabs > .tab > .tab-label, body.spec > nav.tabs > .tab > .tag { grid-column: 2; justify-self: start; margin-left: 0; }
 }
@@ -378,13 +393,16 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
 /* 화면 머리줄 — 제목·경로 / 상태·기기 칩 / 원본 보기·배율 */
 .stage-row { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding: var(--sp-3) var(--sp-5) var(--sp-2); }
 .stage-head { display: contents; }
-.stage-caption { flex: 1 0 auto; max-width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-4); min-width: 0; }
+.stage-caption { flex: 0 1 auto; max-width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-4); min-width: 0; }
 .stage-caption h2 { margin: 0; padding: 0; border: 0; color: var(--ink); font-size: var(--fs-lg); line-height: var(--lh-lg); letter-spacing: var(--ls-lg); }
 .stage-info { color: var(--body); font-size: var(--fs-xs); line-height: var(--lh-xs); }
-.stage-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
-.stage-zoom { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+.stage-tools { margin-left: auto; max-width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.stage-zoom { display: flex; align-items: center; gap: var(--sp-2); }
+.step-row .stage-zoom { margin-left: auto; }
 .step-row { padding-bottom: 0; }
 .seg { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.seg:not(.dev) { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.seg[hidden] { display: none; }
 .seg .fchip[disabled] { color: var(--faint); background: var(--hairline-soft); cursor: not-allowed; }
 .stage-tools .fchip, .menu-btn { gap: var(--sp-1); }
 .seg.dev { gap: 0; padding: var(--sp-1); border: var(--bw) solid var(--hairline); border-radius: var(--radius-full); background: var(--hairline-soft); }
@@ -412,18 +430,26 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
 .spec-view[data-dev="mobile"] .canvas { width: calc(var(--w-mobile) * var(--zoom, 1)); border-inline: var(--bw) solid var(--hairline); }
 .canvas img { display: block; width: 100%; height: auto; }
 /* @mark:begin — 화면 마커. HTML 상태(shadow DOM)에도 이 블록을 그대로 복사해 쓴다 */
-.mark { position: absolute; border: var(--bw) dashed var(--faint); border-radius: var(--radius-sm); cursor: pointer; }
-.mark.hot, .mark.sel { background: var(--mark-fill); border: var(--bw-focus) solid var(--link); }
+.mark { position: absolute; border-radius: var(--radius-sm); cursor: pointer; }
+.mark:not(.in) { border: var(--bw) dashed var(--faint); }
+.mark.hot, .mark.sel { background: var(--mark-fill); }
+.mark.hot:not(.in), .mark.sel:not(.in) { border: var(--bw-focus) solid var(--link); }
 .mark .n { position: absolute; top: 0; left: 0; transform: translate(-50%, -50%); display: inline-flex; align-items: center; justify-content: center; width: var(--w-pin); height: var(--w-pin); border-radius: var(--radius-full); background: var(--link); color: var(--on-primary); font-size: var(--fs-xs); line-height: var(--lh-xs); font-weight: var(--fw-bold); border: var(--bw-focus) solid var(--surface); }
 .mark.pin-r .n { left: auto; right: 0; transform: translate(50%, -50%); }
 .mark.hot .n, .mark.sel .n { background: var(--link-deep); }
-.mark.in { position: relative; border: 0; outline: var(--bw) dashed var(--faint); outline-offset: var(--bw); }
-.mark.in.hot, .mark.in.sel { border: 0; outline: var(--bw-focus) solid var(--link); }
+.mark.in { position: relative; outline: var(--bw) dashed var(--faint); outline-offset: var(--bw); }
+.mark.in.hot, .mark.in.sel { outline: var(--bw-focus) solid var(--link); }
+:host([data-marks-off]) .mark:not(.hot):not(.sel) { outline-color: transparent; cursor: default; }
+:host([data-marks-off]) .mark:not(.hot):not(.sel) > .n { display: none; }
 /* @mark:end */
+.marks-off .canvas .mark:not(.hot):not(.sel) { visibility: hidden; }
 .canvas.case-on .mark:not(.cm) { display: none; }
 /* 화면 영역의 HTML 상태(state.html): 내용은 shadow DOM 안에 격리되어 이 문서의 스타일과 섞이지 않는다. 여기서는 영역(틀)만 정한다 */
 .canvas.is-html { width: 100%; }
 .page-html { display: block; aspect-ratio: 16 / 9; zoom: var(--zoom, 1); background: var(--surface); }
+/* 화면 시안(state.fit): 정해진 폭으로 그린 HTML을 화면 영역 폭에 맞춰 축소한다. 배율을 올리면 영역이 넓어진다 */
+.page-html[data-fit] { aspect-ratio: auto; zoom: 1; width: calc(100% * var(--zoom, 1)); }
+.spec-view[data-dev="mobile"] .page-html[data-fit] { width: 100%; }
 .canvas .ovl { position: absolute; inset: 0; background: var(--scrim); cursor: pointer; }
 .canvas .ovl[hidden] { display: none; }
 .canvas .ovl img { position: absolute; height: auto; }
@@ -469,6 +495,9 @@ a.link-btn { text-decoration: none; color: inherit; }
 .spec-drawer { flex: none; display: none; max-height: 40vh; overflow: auto; margin: 0; padding: var(--sp-3) var(--sp-5); border-top: var(--bw) solid var(--hairline); background: var(--surface); overscroll-behavior: contain; }
 .spec-drawer.on { display: block; }
 .spec-drawer ul { margin: 0; }
+.spec-drawer .plist-v ul { padding-left: var(--sp-4); list-style: disc; }
+.spec-drawer .plist-v li { margin: 0; }
+.spec-drawer .plist-v li + li { margin-top: var(--sp-1); }
 .spec-drawer .plist { border: 0; border-block: var(--bw) solid var(--hairline); border-radius: var(--radius-none); }
 /* 하단 서랍의 세 표(정책·사용자 흐름·확인 필요)는 같은 2열 형식: 왼쪽 항목 칸(회색, 행 높이만큼) | 오른쪽 내용 */
 .spec-drawer .plist-row { grid-template-columns: var(--col-lg) minmax(0, 1fr); align-items: stretch; gap: 0; padding: 0; }
@@ -487,6 +516,14 @@ a.link-btn { text-decoration: none; color: inherit; }
 .flow-row.here .plist-k { box-shadow: inset var(--bw-accent) 0 var(--link); color: var(--link-deep); }
 .flow-row[disabled] { color: var(--faint); cursor: not-allowed; }
 .flow-row:focus-visible { outline: var(--bw-focus) solid var(--link); outline-offset: calc(var(--bw-focus) * -1); }
+.flow-sum { display: grid; grid-template-columns: var(--col-lg) minmax(0, 1fr); align-items: stretch; border-bottom: var(--bw) solid var(--hairline); background: var(--surface); color: var(--ink); font-size: var(--fs-sm); line-height: var(--lh-sm); cursor: pointer; list-style: none; }
+.flow-sum::-webkit-details-marker { display: none; }
+.flow-sum:hover .plist-v { background: var(--link-tint); color: var(--link-deep); }
+.flow-sum .plist-k::before { content: "▸"; margin-right: var(--sp-2); color: var(--link); }
+.flow-group[open] > .flow-sum .plist-k::before { content: "▾"; }
+.flow-sum .plist-v::after { content: "펼치기"; float: right; color: var(--link); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
+.flow-group[open] > .flow-sum .plist-v::after { content: "접기"; }
+.flow-group[open] > .flow-sum .plist-k, .flow-group[open] > .flow-sum .plist-v { background: var(--link-tint); color: var(--link-deep); }
 .menu { position: relative; display: inline-flex; }
 .menu-list { position: absolute; top: 100%; right: 0; z-index: 6; display: flex; flex-direction: column; gap: var(--sp-1); margin-top: var(--sp-1); padding: var(--sp-1); border: var(--bw) solid var(--hairline); border-radius: var(--radius-sm); background: var(--surface); }
 .menu-list[hidden] { display: none; }
@@ -571,12 +608,15 @@ a.link-btn { text-decoration: none; color: inherit; }
 .share-table td.nowrap { white-space: nowrap; }
 .share-table td strong { font-weight: var(--fw-bold); }
 .ver-list { list-style: none; margin: 0; padding: 0; }
-.ver-row { display: flex; align-items: center; gap: var(--sp-3); margin: 0; padding: var(--sp-1) 0; }
+.ver-row { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--h-control); margin: 0; }
+.ver-row + .ver-row { margin-top: var(--sp-2); }
 .ver-row .tag { min-width: var(--sp-8); justify-content: center; }
 .ver-date { min-width: var(--col-sm); color: var(--body); font-size: var(--fs-sm); line-height: var(--lh-sm); }
-.btn.copied { border-color: var(--link); color: var(--link-deep); }
 .share-table col.w-xl { width: calc(var(--col-lg) * 2 + var(--col-md)); }
 .content > h1 + .filters { margin-top: var(--sp-5); }
+.cell-first { display: flex; align-items: center; min-height: var(--h-control); }
+.toast { position: fixed; left: 50%; bottom: var(--sp-6); z-index: 20; transform: translateX(-50%); padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-md); background: var(--ink); color: var(--on-primary); font-size: var(--fs-sm); line-height: var(--lh-sm); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.toast.show { opacity: 1; }
 
 </style>
 </head>
@@ -599,11 +639,12 @@ a.link-btn { text-decoration: none; color: inherit; }
 <colgroup><col class="w-md"><col class="w-fluid"><col class="w-xl"></colgroup>
 <thead><tr><th>프로젝트</th><th>제목</th><th>버전 · 공유일</th></tr></thead>
 <tbody><tr data-project="팬톡" data-q="팬톡 페이앱 에이전트 화면 기획 팬톡 v1.0">
-  <td><span class="tag tone-cyan">팬톡</span></td>
-  <td><strong>팬톡 페이앱 에이전트 화면 기획</strong></td>
-  <td><ul class="ver-list"><li class="ver-row"><span class="tag tone-ink">v1.0</span><span class="ver-date">2026.12.29</span><a class="btn" href="docs/fantalk-payapp-agent/fantalk-payapp-agent_v1.0.html" target="_blank" rel="noopener noreferrer">열기</a><button class="btn" type="button" data-copy="docs/fantalk-payapp-agent/fantalk-payapp-agent_v1.0.html">링크 복사</button></li></ul></td></tr><tr class="empty-row" hidden><td colspan="3" class="mute">조건에 맞는 문서가 없습니다.</td></tr></tbody></table></div>
+  <td><div class="cell-first"><span class="tag tone-cyan">팬톡</span></div></td>
+  <td><div class="cell-first"><strong>팬톡 페이앱 에이전트 화면 기획</strong></div></td>
+  <td><ul class="ver-list"><li class="ver-row"><span class="tag tone-ink">v1.0</span><span class="ver-date">2026.12.29</span><a class="btn" href="docs/fantalk-payapp-agent/fantalk-payapp-agent_v1.0.html" target="_blank" rel="noopener noreferrer">열기</a><button class="btn" type="button" data-copy="docs/fantalk-payapp-agent/fantalk-payapp-agent_v1.0.html">복사</button></li></ul></td></tr><tr class="empty-row" hidden><td colspan="3" class="mute">조건에 맞는 문서가 없습니다.</td></tr></tbody></table></div>
   </main>
 </div>
+<div class="toast" role="status" aria-live="polite"></div>
 <script>
 (function () {
   var rows = [].slice.call(document.querySelectorAll('tbody tr[data-project]'));
@@ -636,7 +677,13 @@ a.link-btn { text-decoration: none; color: inherit; }
     var b = e.target.closest('button[data-copy]');
     if (!b) return;
     var url = new URL(b.dataset.copy, location.href).href;
-    function done() { var t = b.textContent; b.textContent = '복사됨'; b.classList.add('copied'); setTimeout(function () { b.textContent = t; b.classList.remove('copied'); }, 1500); }
+    function done() {
+      var el = document.querySelector('.toast');
+      el.textContent = '링크가 복사되었습니다';
+      el.classList.add('show');
+      clearTimeout(done.t);
+      done.t = setTimeout(function () { el.classList.remove('show'); }, 3000);
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt('링크를 복사하세요', url); });
     else window.prompt('링크를 복사하세요', url);
   });

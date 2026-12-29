@@ -25,6 +25,7 @@
 {{TABLE}}
   </main>
 </div>
+<div class="toast" role="status" aria-live="polite"></div>
 <script>
 (function () {
   var rows = [].slice.call(document.querySelectorAll('tbody tr[data-project]'));
@@ -57,7 +58,13 @@
     var b = e.target.closest('button[data-copy]');
     if (!b) return;
     var url = new URL(b.dataset.copy, location.href).href;
-    function done() { var t = b.textContent; b.textContent = '복사됨'; b.classList.add('copied'); setTimeout(function () { b.textContent = t; b.classList.remove('copied'); }, 1500); }
+    function done() {
+      var el = document.querySelector('.toast');
+      el.textContent = '링크가 복사되었습니다';
+      el.classList.add('show');
+      clearTimeout(done.t);
+      done.t = setTimeout(function () { el.classList.remove('show'); }, 3000);
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt('링크를 복사하세요', url); });
     else window.prompt('링크를 복사하세요', url);
   });

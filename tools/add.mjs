@@ -28,7 +28,11 @@ const ext = [...html.matchAll(/<link[^>]+rel=["']stylesheet["'][^>]*href=["']([^
 if (ext.length) {
   const cssLink = ext.find((u) => /doc\.css$/.test(u));
   if (cssLink && ext.length === 1) {
-    html = html.replace(/<link[^>]+rel=["']stylesheet["'][^>]*doc\.css["'][^>]*>/i, () => '<style>\n' + fs.readFileSync(P('src', 'doc.css'), 'utf8') + '\n</style>');
+    // 작성자가 보던 그대로 내장한다 — 문서가 링크한 doc.css(원본 저장소의 최신 파일)를 쓴다
+    const linked = path.resolve(path.dirname(path.resolve(src)), cssLink);
+    const css = fs.existsSync(linked) ? fs.readFileSync(linked, 'utf8') : fail('문서가 링크한 doc.css를 찾을 수 없습니다: ' + linked);
+    if (css !== fs.readFileSync(P('src', 'doc.css'), 'utf8')) console.warn('⚠ 이 저장소의 src/doc.css가 원본과 다릅니다. 문서는 원본 CSS로 내장했지만 인덱스는 이 저장소 것을 씁니다 — 원본 src/doc.css를 복사해 맞추세요.');
+    html = html.replace(/<link[^>]+rel=["']stylesheet["'][^>]*doc\.css["'][^>]*>/i, () => '<style>\n' + css + '\n</style>');
     console.log('· doc.css 링크를 내장 스타일로 바꿨습니다');
   } else fail('외부 스타일 링크가 있어 단일 파일이 아닙니다: ' + ext.join(', '));
 }
