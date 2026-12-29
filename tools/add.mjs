@@ -1,6 +1,6 @@
 // 최종본 HTML 1개를 등록한다.
-//   node tools/add.mjs <html 경로> --title "제목" --project 블로그페이 --version v1.0 [--summary "한 줄 설명"] [--date 2026.12.29] [--slug 영문-slug]
-// 같은 slug + version이면 파일을 덮어쓰고 항목을 갱신한다(링크는 유지). 다른 version이면 새 항목으로 추가한다.
+//   node tools/add.mjs <html 경로> --title "제목" --project 블로그페이 --version v1.0 [--date 2026.12.29] [--slug 영문-slug]
+// 같은 slug면 같은 문서로 보고 버전을 추가한다. 같은 slug + version이면 파일을 덮어쓰고 공유일을 갱신한다(링크는 유지).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +17,6 @@ if (!src || !fs.existsSync(src)) fail('사용법: node tools/add.mjs <html 경�
 const title = opt('title') || fail('--title 이 필요합니다');
 const version = opt('version') || fail('--version 이 필요합니다 (예: v1.0)');
 const project = opt('project') || '';
-const summary = opt('summary') || '';
 const d = new Date(Date.now() + 9 * 3600e3);
 const date = opt('date') || `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${String(d.getUTCDate()).padStart(2, '0')}`;
 const slug = opt('slug') || path.basename(src, '.html').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
@@ -43,9 +42,13 @@ fs.writeFileSync(P(file), html);
 
 const jf = P('docs.json');
 const db = JSON.parse(fs.readFileSync(jf, 'utf8'));
-const i = db.docs.findIndex((x) => x.file === file);
-const entry = { title, project, version, summary, sharedAt: date, file };
-if (i > -1) db.docs[i] = entry; else db.docs.push(entry);
+let doc = db.docs.find((x) => x.slug === slug);
+if (!doc) { doc = { slug, title, project, versions: [] }; db.docs.push(doc); }
+doc.title = title; if (project) doc.project = project;
+const vi = doc.versions.findIndex((v) => v.version === version);
+const entry = { version, sharedAt: date, file };
+if (vi > -1) doc.versions[vi] = entry; else doc.versions.push(entry);
 fs.writeFileSync(jf, JSON.stringify(db, null, 2) + '\n');
+const i = vi;
 console.log(`✔ ${i > -1 ? '갱신' : '등록'}: ${file} (${(html.length / 1024 / 1024).toFixed(1)}MB)`);
 execFileSync('node', [P('tools', 'build.mjs')], { stdio: 'inherit' });

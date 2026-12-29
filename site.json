@@ -1,10 +1,22 @@
 {
   "title": "UDID 기획서 공유",
-  "description": "외부 공유용 최종본 기획서를 모아 둔 공간입니다. 각 문서는 단일 HTML 파일이며, 링크 복사로 문서 주소를 그대로 전달할 수 있습니다.",
+  "description": "",
   "projects": [
-    { "name": "블로그페이", "tone": "blue" },
-    { "name": "팬톡", "tone": "cyan" },
-    { "name": "믹스캔버스", "tone": "violet" },
-    { "name": "페이앱", "tone": "amber" }
+    {
+      "name": "블로그페이",
+      "tone": "blue"
+    },
+    {
+      "name": "팬톡",
+      "tone": "cyan"
+    },
+    {
+      "name": "믹스캔버스",
+      "tone": "violet"
+    },
+    {
+      "name": "페이앱",
+      "tone": "amber"
+    }
   ]
 }

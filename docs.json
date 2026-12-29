@@ -1,1 +1,16 @@
-{ "docs": [] }
+{
+  "docs": [
+    {
+      "slug": "fantalk-payapp-agent",
+      "title": "팬톡 페이앱 에이전트 화면 기획",
+      "project": "팬톡",
+      "versions": [
+        {
+          "version": "v1.0",
+          "sharedAt": "2026.12.29",
+          "file": "docs/fantalk-payapp-agent/fantalk-payapp-agent_v1.0.html"
+        }
+      ]
+    }
+  ]
+}
