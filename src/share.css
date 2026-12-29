@@ -1,6 +1,6 @@
 /* 공유용 인덱스 전용 보강 — 공통 스타일은 doc.css(원본 udid 저장소와 동일), 여기에는 이 인덱스에만 필요한 규칙만 둔다.
    doc.css와 같은 단일 규격 규칙(토큰만 사용)을 따른다. */
-.share-table { table-layout: fixed; --table-min: calc(var(--col-md) + var(--col-fluid-min) + var(--col-lg) * 2 + var(--col-md)); }
+.share-table { table-layout: fixed; --table-min: calc(var(--col-xs) + var(--col-md) + var(--col-fluid-min) + var(--col-lg) * 2 + var(--col-md)); }
 .share-table col.w-xs { width: var(--col-xs); }
 .share-table col.w-sm { width: var(--col-sm); }
 .share-table col.w-md { width: var(--col-md); }

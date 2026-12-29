@@ -47,7 +47,7 @@ fs.writeFileSync(P(file), html);
 const jf = P('docs.json');
 const db = JSON.parse(fs.readFileSync(jf, 'utf8'));
 let doc = db.docs.find((x) => x.slug === slug);
-if (!doc) { doc = { slug, title, project, versions: [] }; db.docs.push(doc); }
+if (!doc) { doc = { no: Math.max(0, ...db.docs.map((x) => x.no || 0)) + 1, slug, title, project, versions: [] }; db.docs.push(doc); }
 doc.title = title; if (project) doc.project = project;
 const vi = doc.versions.findIndex((v) => v.version === version);
 const entry = { version, sharedAt: date, file };
