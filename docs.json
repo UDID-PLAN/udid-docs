@@ -25,6 +25,19 @@
           "file": "docs/fantalk-menu-restructure/fantalk-menu-restructure_v1.1.html"
         }
       ]
+    },
+    {
+      "no": 3,
+      "slug": "blogpay-fantalk-ai-terms",
+      "title": "블로그페이 팬톡AI 연동 약관",
+      "project": "블로그페이",
+      "versions": [
+        {
+          "version": "v1.2",
+          "sharedAt": "2026.12.30",
+          "file": "docs/blogpay-fantalk-ai-terms/blogpay-fantalk-ai-terms_v1.2.html"
+        }
+      ]
     }
   ]
 }
